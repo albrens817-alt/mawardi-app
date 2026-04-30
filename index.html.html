@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>فوائد أدب الدنيا والدين | الإمام الماوردي</title>
+  
+  <!-- PWA Meta -->
+  <meta name="theme-color" content="#0a1a2f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="فوائد الماوردي">
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <!-- html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at 20% 30%, #0a1a2f 0%, #030b17 100%);
+      font-family: 'Amiri', serif;
+      min-height: 100vh;
+      padding: 1.5rem 1rem;
+      color: #e8e2d2;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><path d="M20 20 L30 15 L40 20 L40 30 L30 35 L20 30 Z" fill="%23c5a059"/></svg>');
+      pointer-events: none;
+    }
+
+    /* --- INSTALL BANNER --- */
+    .install-banner {
+      display: none;
+      background: rgba(197,160,89,0.15);
+      border: 1px solid #c5a059;
+      border-radius: 20px;
+      padding: 0.8rem 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      animation: fadeInUp 0.4s ease;
+    }
+    .install-banner.show { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .install-btn {
+      background: #c5a059;
+      color: #0a1a2f;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .install-btn:hover { background: #dab86a; }
+
+    /* --- HEADER --- */
+    .main-container { max-width: 1000px; margin: 0 auto; }
+    .dashboard-header { text-align: center; margin-bottom: 2rem; }
+    .dashboard-header h1 { font-size: 2.2rem; color: #f0e3c0; letter-spacing: 2px; }
+    .subtitle { font-family: 'Poppins', sans-serif; font-size: 0.8rem; color: #c5a059; letter-spacing: 3px; }
+
+    /* --- CONTROLS --- */
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .search-input, .filter-select {
+      background: rgba(18,34,58,0.8);
+      border: 1px solid rgba(197,160,89,0.4);
+      color: #f0e3c0;
+      padding: 0.65rem 1.2rem;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+    }
+    .search-input { flex: 1; min-width: 200px; }
+    .search-input::placeholder { color: #a3926b; }
+    .notify-btn {
+      background: none; border: 1px solid #c5a059; color: #c5a059;
+      padding: 0.5rem 1.2rem; border-radius: 30px; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-size: 0.8rem;
+    }
+    .notify-btn.active { background: #c5a059; color: #0a1a2f; }
+
+    /* --- CARDS --- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: rgba(18,34,58,0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(197,160,89,0.3);
+      border-radius: 24px;
+      padding: 1.6rem 1.3rem;
+      transition: 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .card-header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .card-tag {
+      font-family: 'Poppins', sans-serif; font-size: 0.65rem;
+      background: rgba(197,160,89,0.2); color: #c5a059;
+      padding: 0.2rem 0.7rem; border-radius: 20px;
+    }
+    .download-btn {
+      background: none; border: 1px solid rgba(197,160,89,0.5); color: #c5a059;
+      width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .download-btn:hover { background: #c5a059; color: #0a1a2f; }
+    .card-quote {
+      font-size: 1.1rem; line-height: 1.9rem; color: #f2ecd8;
+      margin-bottom: 1rem; flex: 1; text-align: justify;
+    }
+    .card-quote::before { content: "« "; color: #c5a059; font-weight: bold; }
+    .card-quote::after { content: " »"; color: #c5a059; font-weight: bold; }
+    .card-footer { display: flex; justify-content: space-between; border-top: 1px dashed rgba(197,160,89,0.2); padding-top: 0.7rem; font-size: 0.75rem; color: #a3926b; }
+
+    .offline-badge {
+      display: none; text-align: center; background: #2e7d32; color: #fff;
+      padding: 0.3rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.8rem;
+    }
+
+    @media (max-width: 500px) {
+      .dashboard-header h1 { font-size: 1.6rem; }
+      .card-quote { font-size: 1rem; }
+    }
+
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <!-- Offline badge -->
+    <div class="offline-badge" id="offlineBadge">📡 أنت الآن تتصفح بدون إنترنت – المحتوى متاح بالكامل</div>
+
+    <!-- Install Banner -->
+    <div class="install-banner" id="installBanner">
+      <span>📲 ثبّت التطبيق ليصلك اقتباس يومي</span>
+      <button class="install-btn" id="installBtn">تثبيت</button>
+    </div>
+
+    <!-- Header -->
+    <div class="dashboard-header">
+      <h1>📘 أدب الدنيا والدين</h1>
+      <div class="subtitle">فوائد منتقاة | الإمام الماوردي (ت ٤٥٠هـ)</div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 ابحث في البطاقات...">
+      <select class="filter-select" id="filterSelect">
+        <option value="all">📂 جميع الأقسام</option>
+        <option value="علم">🎓 علم وطلبه</option>
+        <option value="أخلاق">🤲 أخلاق وسلوك</option>
+        <option value="تزكية">🌿 تزكية النفس</option>
+        <option value="حكمة">💡 حكم وأشعار</option>
+        <option value="موت">⏳ موت وآخرة</option>
+      </select>
+      <button class="notify-btn" id="notifyToggle">🔔 فعّل الإشعارات</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="cards-grid" id="cardsContainer"></div>
+  </div>
+
+  <script>
+    // ==================== DATABASE ====================
+    const cardsDB = [
+      { id:1, tag:"علم", text:"فينبغي لمن زهد في العلم أن يكون فيه راغباً، ولمن رغب فيه أن يكون به طالباً، ولمن طلبه أن يكون منه مستكثراً، ولمن استكثر منه أن يكون به عاملاً", ref:"ص ٨٧" },
+      { id:2, tag:"أخلاق", text:"وأنا أستعيذ بالله من خِدع الجهل المذلَّة، وبوادر الحمق المضلَّة", ref:"ص ٨٧" },
+      { id:3, tag:"تزكية", text:"أسأل السعادة بعقل رادع يستقيم به من زلَّ، وعلم نافع يهتدي به من ضلَّ", ref:"ص ٨٧" },
+      { id:4, tag:"علم", text:"لا يُسوِّف نفسه بالمواعيد الكاذبة، ويُمنّيها بانقطاع الأشغال المتصلة؛ فإن لكل وقت شغلاً، وفي كل زمان عذراً", ref:"ص ٨٧" },
+      { id:5, tag:"علم", text:"يقصد طلب العلم واثقاً بتيسير الله، قاصداً وجه الله، بنية خالصة، وعزيمة صادقة", ref:"ص ٨٧" },
+      { id:6, tag:"علم", text:"قال النبي ﷺ: «مَن تعلَّم علماً لغير الله، أو أراد به غير الله فليتبوَّأ مقعده من النار»", ref:"ص ٨٧" },
+      { id:7, tag:"حكمة", text:"فَمَن لي بأن تدري بأنك لا تدري… وأنك لا تدري بأنك لا تدري", ref:"ص ١٣١" },
+      { id:8, tag:"حكمة", text:"الرجال أربعة: رجل يدري ويدري أنه يدري فذاك عالم… ورجل لا يدري ولا يدري أنه لا يدري فذاك جاهل فارفضوه", ref:"ص ١٣١" },
+      { id:9, tag:"أخلاق", text:"شِرارُ الرجال مَن يسيءُ فيُعذر", ref:"ص ٨٧" },
+      { id:10, tag:"علم", text:"لا يطلب لتركه احتجاجاً، ولا للتقصير فيه عذراً", ref:"ص ٨٧" },
+      { id:11, tag:"تزكية", text:"ونحن نستعيذ بالله مثل استعاذته؛ فليس لمَن تكلف ما لا يُحسن غايةً ينتهي إليها", ref:"ص ١٢٨" },
+      { id:12, tag:"علم", text:"مَن سُئل فأفتى بغير علم فقد ضلَّ وأضلَّ", ref:"ص ١٢٨ (حديث)" },
+      { id:13, tag:"حكمة", text:"من العلم ألا تتكلَّم فيما لا تعلم بكلام مَن يعلم، فحسبُك خجلاً من عقلك أن تنطق بما لا تفهم", ref:"ص ١٢٨" },
+      { id:14, tag:"تزكية", text:"كفى الفعلُ عَمَّا غَيْبَ المرءُ مُخبراً", ref:"ص ١٢٨" },
+      { id:15, tag:"علم", text:"لا يقبح به أن يقول: «لا أعلمُ» فيما ليس يعلم", ref:"ص ١٢٨" },
+      { id:16, tag:"أخلاق", text:"وا بَرَدَها على القلب! إذا سُئل أحدكم عما لا يعلم أن يقول: الله أعلم", ref:"ص ١٢٨" },
+      { id:17, tag:"علم", text:"من فضل علمك استقلالُك لعلمك، ومن كمال عقلك استظهارُك على عقلك", ref:"ص ١٣١" },
+      { id:18, tag:"تزكية", text:"مَن جهل حال نفسه كان لغيرها أجهل", ref:"ص ١٣١" },
+      { id:19, tag:"أخلاق", text:"لا ينبغي أن يجعل من نفسه مبلغ علمها، ولا أن يتجاوز بها قدر حقها", ref:"ص ١٣١" },
+      { id:20, tag:"أخلاق", text:"وألن يكون بها مقصِّراً فيُذعن بالانقياد أولى من أن يكون بها مُجاوزاً فيكفَّ عن الازدياد", ref:"ص ١٣١" },
+      { id:21, tag:"موت", text:"كما تعيشون.. كذلك تموتون، وكما تستيقظون.. كذلك تُبعثون", ref:"ص ١٩٣" },
+      { id:22, tag:"موت", text:"بادروا الموتَ الذي إن هربتم.. أدرككم، وإن أقمتم.. أخذكم", ref:"ص ١٩٣" },
+      { id:23, tag:"موت", text:"ليس قبل الموت شيء إلا والموت أشدُّ منه، وليس بعد الموت شيء إلا والموت أيسرُ منه", ref:"ص ١٩٣" },
+      { id:24, tag:"تزكية", text:"إن للباقي الموتَ بالمعاصي معتبراً، ولآخر بالقول مزدجراً", ref:"ص ١٩٣" },
+      { id:25, tag:"أخلاق", text:"لهواه، فرُبَّما زلَّت أقدام العلماء في ذلك؛ رغبةً أو رهبةً، فضلُّوا وأضلُّوا", ref:"ص ١٤٢" },
+      { id:26, tag:"أخلاق", text:"نزاهة النفس عن شُبَّه المكاسب، والقناعة بالميسور عن كد المطالب؛ فإن شُبَّه المكسب إثم، وكدَّ المطلب ذل", ref:"ص ١٤٢" },
+      { id:27, tag:"حكمة", text:"أشقى به غرساً وأجنبه ذلةً … ولو أن أهل العلم صانوه صانهم", ref:"ص ١٤٢" },
+      { id:28, tag:"أخلاق", text:"حق العالم على المتعلم أن يبجِّله ويُعظِّمه، فإن حقَّ العالم أعظم من حق الوالد", ref:"ص ١٢٠" },
+      { id:29, tag:"أخلاق", text:"يا فاخراً بالآباء… مَن علَّم الناس كان خير أب", ref:"ص ١٢١" },
+      { id:30, tag:"علم", text:"إن عناءً أن تعلَّم جاهلاً … فيحسب جهلاً أنه منك أفهم", ref:"ص ١٢١" },
+      { id:31, tag:"أخلاق", text:"لا ينبغي للعالم أن يبخل بعلمه، ولا أن يتعزَّز به على طالبه", ref:"ص ١١٧" },
+      { id:32, tag:"علم", text:"يحتاج طالب العلم إلى أربع: مدة، وجدة، وقريحة، وشهوة. وتمامها في الخامسة: معلم ناصح", ref:"ص ١١٧" },
+      { id:33, tag:"تزكية", text:"من تكلف ما لا يُحسن… فأخلِق به أن يُضلَّ وأن يُضلّ", ref:"ص ١٢٨" },
+      { id:34, tag:"علم", text:"ليس لمَن تكلف ما لا يُحسن غايةٌ ينتهي إليها، ولا حدٌّ يقف عنده", ref:"ص ١٢٨" },
+      { id:35, tag:"حكمة", text:"أطالَ فأملى أو تناهى فأقصرا … ويُخبِّرني عن غائب المرء فعله", ref:"ص ١٢٨" }
+    ];
+
+    // ==================== RENDER ====================
+    const container = document.getElementById('cardsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const filterSelect = document.getElementById('filterSelect');
+
+    function renderCards(filterTag = 'all', searchTerm = '') {
+      container.innerHTML = '';
+      const filtered = cardsDB.filter(c => {
+        const matchTag = filterTag === 'all' || c.tag === filterTag;
+        const matchSearch = !searchTerm || c.text.includes(searchTerm);
+        return matchTag && matchSearch;
+      });
+      
+      filtered.forEach(card => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.id = 'card' + card.id;
+        div.innerHTML = `
+          <div class="card-header-actions">
+            <span class="card-tag">${card.tag}</span>
+            <button class="download-btn" title="تنزيل البطاقة">⭳</button>
+          </div>
+          <div class="card-quote">${card.text}</div>
+          <div class="card-footer">
+            <span>أدب الدنيا والدين</span>
+            <span>${card.ref}</span>
+          </div>
+        `;
+        div.querySelector('.download-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          downloadCard('card' + card.id, 'بطاقة-' + card.id);
+        });
+        container.appendChild(div);
+      });
+      
+      if (filtered.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#a3926b;grid-column:1/-1;">لا توجد بطاقات مطابقة</p>';
+      }
+    }
+
+    searchInput.addEventListener('input', () => renderCards(filterSelect.value, searchInput.value));
+    filterSelect.addEventListener('change', () => renderCards(filterSelect.value, searchInput.value));
+
+    // ==================== DOWNLOAD ====================
+    async function downloadCard(cardId, fileName) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      try {
+        const canvas = await html2canvas(card, { backgroundColor: '#0f1f38', scale: 2, logging: false });
+        const link = document.createElement('a');
+        link.download = fileName + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        alert('تعذر التنزيل. يمكنك أخذ لقطة شاشة.');
+      }
+    }
+
+    // ==================== PWA INSTALL ====================
+    let deferredPrompt;
+    const installBanner = document.getElementById('installBanner');
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBanner.classList.add('show');
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') installBanner.classList.remove('show');
+      deferredPrompt = null;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBanner.classList.remove('show');
+    });
+
+    // ==================== NOTIFICATIONS ====================
+    const notifyBtn = document.getElementById('notifyToggle');
+    let notificationsEnabled = localStorage.getItem('notifications') === 'true';
+    
+    function updateNotifyButton() {
+      notifyBtn.textContent = notificationsEnabled ? '🔔 الإشعارات مفعّلة' : '🔔 فعّل الإشعارات';
+      notifyBtn.classList.toggle('active', notificationsEnabled);
+    }
+    updateNotifyButton();
+
+    notifyBtn.addEventListener('click', async () => {
+      if (!notificationsEnabled) {
+        const permission = await Notification.requestPermission();
+        if (permission === 'granted') {
+          notificationsEnabled = true;
+          localStorage.setItem('notifications', 'true');
+          scheduleDailyNotification();
+          new Notification('📘 أدب الدنيا والدين', { body: 'تم تفعيل الإشعارات! ستتلقى اقتباساً يومياً من الكتاب.', icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="70" font-size="70">📘</text></svg>' });
+        } else {
+          alert('يرجى السماح بالإشعارات من إعدادات المتصفح.');
+        }
+      } else {
+        notificationsEnabled = false;
+        localStorage.setItem('notifications', 'false');
+      }
+      updateNotifyButton();
+    });
+
+    function scheduleDailyNotification() {
+      if (!notificationsEnabled || Notification.permission !== 'granted') return;
+      const now = new Date();
+      const trigger = new Date(now);
+      trigger.setHours(8, 0, 0, 0); // 8:00 AM
+      if (trigger <= now) trigger.setDate(trigger.getDate() + 1);
+      
+      const timeout = trigger - now;
+      setTimeout(() => {
+        const randomCard = cardsDB[Math.floor(Math.random() * cardsDB.length)];
+        new Notification('📘 اقتباس اليوم', {
+          body: randomCard.text.substring(0, 120) + '...',
+          icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="70" font-size="70">📘</text></svg>',
+          tag: 'daily-quote'
+        });
+        scheduleDailyNotification(); // re-schedule for next day
+      }, timeout);
+    }
+
+    if (notificationsEnabled && Notification.permission === 'granted') {
+      scheduleDailyNotification();
+    }
+
+    // ==================== OFFLINE DETECTION ====================
+    const offlineBadge = document.getElementById('offlineBadge');
+    window.addEventListener('online', () => { offlineBadge.style.display = 'none'; });
+    window.addEventListener('offline', () => { offlineBadge.style.display = 'block'; });
+    if (!navigator.onLine) offlineBadge.style.display = 'block';
+
+    // ==================== INIT ====================
+    renderCards();
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log('Service Worker registered'))
+        .catch(err => console.log('SW registration failed', err));
+    }
+  </script>
+</body>
+</html>
